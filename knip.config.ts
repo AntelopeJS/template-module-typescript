@@ -1,3 +1,5 @@
 import { antelopeKnipConfig } from "@antelopejs/tooling-configs/knip";
 
-export default antelopeKnipConfig({ ignoreDependencies: ["@types/mocha"] });
+export default antelopeKnipConfig({
+  ignoreDependencies: ["@types/mocha", "mocha"],
+});
