@@ -16,7 +16,7 @@
     "size": "antelopejs-check-size",
     "sync": "antelopejs-sync --profile template",
     "sync:check": "antelopejs-sync --check --profile template",
-    "typecheck": "tsc --noEmit --tsBuildInfoFile node_modules/.cache/typecheck/.tsbuildinfo",
+    "typecheck": "tsc --noEmit --tsBuildInfoFile node_modules/.cache/typecheck/.tsbuildinfo && tsc --noEmit -p ./tsconfig.config.json && tsc --noEmit -p ./test/tsconfig.json && tsc --noEmit -p ./playground/tsconfig.config.json",
     "lint": "oxlint",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
@@ -29,8 +29,8 @@
     "@antelopejs/interface-core": ">=0.5.4 <0.6.0"
   },
   "devDependencies": {
-    "@antelopejs/core": "~1.24.9",
-    "@antelopejs/tooling-configs": "^0.10.15",
+    "@antelopejs/core": "~1.25.0",
+    "@antelopejs/tooling-configs": "^0.10.18",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.7",
     "knip": "^6.46.1",
