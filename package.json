@@ -32,7 +32,7 @@
     "@antelopejs/core": "~1.24.9",
     "@antelopejs/tooling-configs": "^0.10.15",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "knip": "^6.46.1",
     "lefthook": "^2.2.2",
     "mocha": "^12.0.3",
