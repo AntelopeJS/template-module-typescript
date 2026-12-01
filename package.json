@@ -26,11 +26,11 @@
     "checks:prepare": "pnpm build"
   },
   "dependencies": {
-    "@antelopejs/interface-core": ">=0.5.4 <0.6.0"
+    "@antelopejs/interface-core": "~0.5.4"
   },
   "devDependencies": {
     "@antelopejs/core": "~1.25.0",
-    "@antelopejs/tooling-configs": "^0.10.18",
+    "@antelopejs/tooling-configs": "~0.10.18",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.7",
     "knip": "^6.46.1",
