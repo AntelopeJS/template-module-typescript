@@ -14,7 +14,7 @@ importers:
     devDependencies:
       '@antelopejs/core':
         specifier: ~1.25.0
-        version: 1.25.0(mocha@12.0.3)
+        version: 1.25.2(mocha@12.0.3)
       '@antelopejs/tooling-configs':
         specifier: ~0.10.18
         version: 0.10.19(knip@6.48.0)(oxfmt@0.80.0)(oxlint@1.95.0(oxlint-tsgolint@7.0.2008))
@@ -51,8 +51,8 @@ importers:
 
 packages:
 
-  '@antelopejs/core@1.25.0':
-    resolution: {integrity: sha512-75OjI96RreWTQDGMMSZy5MXv8K424EvxNx1nn02UN2T+cM6KpwCs5DmU7F99uL26ENEtHtkMmtSY9OMRvlU8ew==}
+  '@antelopejs/core@1.25.2':
+    resolution: {integrity: sha512-8zzhN3MNFv0bq221VGIdxVSQcwsgCHhIGFByYx463EAFeB3Xeoz4gmnOTt+MGIHR8YfdS7phKQbM1hyOWjXiSw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -1139,7 +1139,7 @@ packages:
 
 snapshots:
 
-  '@antelopejs/core@1.25.0(mocha@12.0.3)':
+  '@antelopejs/core@1.25.2(mocha@12.0.3)':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
       '@clack/prompts': 1.9.0
