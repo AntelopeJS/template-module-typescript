@@ -47,7 +47,7 @@ Create a module from this template:
 npx @antelopejs/core module init my-module --template module-typescript --pm pnpm
 ```
 
-The command copies the template and installs its dependencies. It installs before `git init`, so run `pnpm install` once more in the new repository to install the pre-commit hooks. Run `npx @antelopejs/core module init my-module` without flags to answer the questions interactively, and pick pnpm, because the scripts, hooks and CI use it.
+The command copies the template and installs its dependencies. It installs before `git init`, so run `pnpm install` once more in the new repository to install the pre-commit hooks. Run `npx @antelopejs/core module init my-module` without flags to answer the questions interactively, and pick pnpm, because the scripts, hooks and CI use it. Then run `pnpm build` before the first commit: the pre-commit hook lints `playground/src/index.ts`, which imports the module from `dist/`, so a commit before the first build fails.
 
 ## Run it
 
