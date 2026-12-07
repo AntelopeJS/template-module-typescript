@@ -2,6 +2,8 @@
 
 An AntelopeJS module built from the `template-module-typescript` template. `ajs module init` copies this repository into a new project, so every file here, this one included, is the starting point of a generated module. `antelopejs-module`, the `template-module` interface and its `Log` function are placeholders to rename.
 
+The `@antelopejs/core` skills sync into `.claude/skills` and `.agents/skills` on install (run `/antelopejs:sync-skills` in an older project); start with the `antelopejs` skill.
+
 ## Layout
 
 - `src/index.ts` holds the module lifecycle (`construct`, `start`, `stop`, `destroy`) and binds each interface to its implementation with `ImplementInterface`.
