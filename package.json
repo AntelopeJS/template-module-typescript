@@ -31,8 +31,8 @@
     "@antelopejs/interface-core": "~0.5.4"
   },
   "devDependencies": {
-    "@antelopejs/agent-skills": "~0.12.0",
-    "@antelopejs/core": "~1.25.0",
+    "@antelopejs/agent-skills": "~0.13.0",
+    "@antelopejs/core": "~1.26.0",
     "@antelopejs/tooling-configs": "~0.11.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.7",
