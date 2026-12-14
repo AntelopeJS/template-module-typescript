@@ -10,14 +10,14 @@ importers:
     dependencies:
       '@antelopejs/interface-core':
         specifier: ~0.5.4
-        version: 0.5.4
+        version: 0.5.5
     devDependencies:
       '@antelopejs/agent-skills':
         specifier: ~0.13.0
         version: 0.13.0
       '@antelopejs/core':
         specifier: ~1.26.0
-        version: 1.26.0(mocha@12.0.3)
+        version: 1.26.1(mocha@12.0.3)
       '@antelopejs/tooling-configs':
         specifier: ~0.11.0
         version: 0.11.8(knip@6.51.0(@clack/prompts@1.9.0))(oxfmt@0.81.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))
@@ -59,8 +59,8 @@ packages:
     engines: {node: '>=22.12.0'}
     hasBin: true
 
-  '@antelopejs/core@1.26.0':
-    resolution: {integrity: sha512-Y3NcjO6bXTKl49ttTCNgDg61HK0GnMkAFiknhcbXkdHFZG+VvsLyBd/gTLbGl/foStF/9q1tJJq/I7y+zbVbWA==}
+  '@antelopejs/core@1.26.1':
+    resolution: {integrity: sha512-zCAE2gn2yT6lz9CJen0GX0bfrePWBpHh41AMFpRfpsheP1DSqRtp+EVyOchB+R97tKGUerFELYeBxlojO9nC9w==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -69,8 +69,8 @@ packages:
       mocha:
         optional: true
 
-  '@antelopejs/interface-core@0.5.4':
-    resolution: {integrity: sha512-5IzF8eGvXugI5KNHj2q+ux3J5AE09Sagul4Sl1k2FFRlfm7WSRE1uzmjL8CT2cqJvWExqW6SGX17InOddI/t/g==}
+  '@antelopejs/interface-core@0.5.5':
+    resolution: {integrity: sha512-khzVzBLunqGrLZh9A76NEq5kkUKcCbdvvknd8n2aBuTCaoYOLmUCAOegEchUHom705Fpq+I77WAI6wuJLBbDFg==}
 
   '@antelopejs/tooling-configs@0.11.8':
     resolution: {integrity: sha512-w3KJn8eiDNOO6qdqVOjUBFw0cJ1rUc9LNQyiEPMmEHQ2R9HoWpeF4ENN5t5uCHB4Nad8X3vfAO42MuvyTQRU8Q==}
@@ -1135,8 +1135,8 @@ packages:
     resolution: {integrity: sha512-MpUEN2OodtUzxvKQl72cUF7RQ5EiHsGvSsVG0ia9c5RbWGL2CI4C7EpPS8UTBIplnlzZiNuV56w+FuNxy3ty2Q==}
     engines: {node: '>=10'}
 
-  tar@8.1.7:
-    resolution: {integrity: sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==}
+  tar@8.1.8:
+    resolution: {integrity: sha512-VXHSeNtzzt82VTI7WeGKcCtH1KiYYYcGk6aghfJpVlIlqxzM6TV9oI7cgJede3gEOkUMDHXBQZ8vnvr7ztvSLw==}
     engines: {node: '>=22'}
 
   tinyexec@1.5.0:
@@ -1202,9 +1202,9 @@ snapshots:
 
   '@antelopejs/agent-skills@0.13.0': {}
 
-  '@antelopejs/core@1.26.0(mocha@12.0.3)':
+  '@antelopejs/core@1.26.1(mocha@12.0.3)':
     dependencies:
-      '@antelopejs/interface-core': 0.5.4
+      '@antelopejs/interface-core': 0.5.5
       '@clack/prompts': 1.9.0
       '@types/proper-lockfile': 4.1.4
       commander: 13.1.0
@@ -1214,13 +1214,13 @@ snapshots:
       proper-lockfile: 4.1.2
       reflect-metadata: 0.2.2
       semver: 7.8.6
-      tar: 8.1.7
+      tar: 8.1.8
       typescript: 5.9.3
       yaml: 2.9.1
     optionalDependencies:
       mocha: 12.0.3
 
-  '@antelopejs/interface-core@0.5.4':
+  '@antelopejs/interface-core@0.5.5':
     dependencies:
       reflect-metadata: 0.2.2
 
@@ -2015,7 +2015,7 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  tar@8.1.7: {}
+  tar@8.1.8: {}
 
   tinyexec@1.5.0: {}
 
