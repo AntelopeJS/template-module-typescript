@@ -71,9 +71,10 @@ pnpm dev
 
 ## Make it yours
 
-1. Rename the module in `package.json` (`name` and `antelopeJs.implements`), `antelope.test.ts`, `playground/antelope.config.ts` and `playground/package.json`.
+1. Rename the module in `package.json` (`name` and `antelopeJs.implements`), `antelope.test.ts`, `playground/antelope.config.ts`, `playground/package.json` and the import in `playground/src/index.ts`.
 2. Rename the `template-module` folders under `src/interfaces/` and `src/implementations/` to your interface name, and update the imports in `src/index.ts`, `playground/src/index.ts` and `test/`.
 3. Declare your functions in the interface and implement them with the same signatures.
+4. Run `pnpm install` so the playground links the module under its new name and updates its lockfile.
 
 ## Next steps
 

@@ -14,18 +14,17 @@ The `@antelopejs/core` skills sync into `.claude/skills` and `.agents/skills` on
 
 ## Checks
 
-Finish every change with `pnpm run checks`: typecheck, lint, format, knip, `pnpm test`, size, suppressions, sync and the lockfile checks, printing only what failed. `guardrails.suppressions.json` records no suppression, so every lint finding fails `pnpm run lint`. The pre-commit hook formats, lints, size-checks and ratchets the files you stage. There is no pre-push hook: CI runs the full checks.
+Finish every change with `pnpm run checks`: typecheck, lint, format, knip, `pnpm test`, size, suppressions, sync and the lockfile checks, printing only what failed. `guardrails.suppressions.json` records no suppression, so every lint finding fails `pnpm run lint`. The pre-commit hook formats, lints and size-checks the files you stage. There is no pre-push hook: CI runs the full checks.
 
 The scripts, hooks and CI expect pnpm (`packageManager` in `package.json`); a module created with another `--pm` must switch to pnpm. `pnpm.onlyBuiltDependencies` is empty, so no dependency runs install scripts; this stops lefthook's own `postinstall` from installing hooks, so only `prepare` installs them, and only when this directory is the repository root. `ajs module init` installs dependencies before `git init`, so run `pnpm install` once in the new repository to install the hooks, then `pnpm build`, then make the first commit, whose hook formats the `package.json` the CLI rewrote. The hook lints `playground/src/index.ts`, which imports the module from `dist/`, so a commit before the first build fails.
 
-`pnpm run checks` does not cover:
+`pnpm run checks` does not cover the playground's type-check and build (lint, format and the ratchet do cover its files): run `pnpm build && pnpm --dir playground build`. CI runs `pnpm --dir playground build` after the checks, reusing the `dist/` that `ajs module test` compiled. `pnpm test` fails when `test/` holds no suite.
 
-- the playground's type-check and build (lint, format and the ratchet do cover its files): run `pnpm build && pnpm --dir playground build`. CI runs `pnpm --dir playground build` after the checks, reusing the `dist/` that `ajs module test` compiled. `pnpm test` fails when `test/` holds no suite.
-- the type of the test files: `typecheck` reads only `src/`, and `ajs module test` runs the suites without type-checking them.
+`ajs module test` runs the suites without type-checking them. The `typecheck` step of `pnpm run checks` does, through `test/tsconfig.json`.
 
 ## Versioning
 
-Every `@antelopejs/*` range stops below the next minor of its floor: `>=0.5.1 <0.6.0` on a 0.x package, `~1.23.3` on a 1.x one, consumed interfaces included, since AntelopeJS packages ship breaking changes in minor releases. The `@antelopejs/interface-core` range appears in `package.json` and `playground/package.json`; change both together. The `dependency:ranges` step of `pnpm run checks` enforces it in every tracked `package.json`.
+Every `@antelopejs/*` range is a tilde, such as `~0.5.4` on a 0.x package or `~1.27.0` on a 1.x one, consumed interfaces included, since AntelopeJS packages ship breaking changes in minor releases. The `@antelopejs/interface-core` range appears in `package.json` and `playground/package.json`; change both together. The `sync:check` step of `pnpm run checks` fails a caret or a compound range, such as `^0.5.4` or `>=0.5.4 <0.6.0`, and `pnpm run sync` rewrites it. It passes an exact pin or an open `>=` range, which only `pnpm exec antelopejs-checks --registry` rejects.
 
 <!-- antelopejs-guardrails:start -->
 <!-- Managed by @antelopejs/tooling-configs. `antelopejs-sync` rewrites everything between these markers; write repository-specific guidance outside them. -->

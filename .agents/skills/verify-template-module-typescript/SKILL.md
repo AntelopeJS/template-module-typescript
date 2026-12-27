@@ -27,7 +27,7 @@ Mocha through `ajs module test` (config in `antelope.test.ts`), `tsc` (`tsconfig
 | Dependencies, `package.json`, `pnpm-workspace.yaml`                                                               | `pnpm install`, then `pnpm run checks`                                                                                                |
 | Anything a scaffold copies and runs: scripts, hooks (`lefthook.yml`), configs, the module layout, the playground   | The scaffold run below                                                                                                                |
 
-`ajs module test` compiles the module with `tsc`, loads it, then runs mocha in one process, one file at a time, so it never exceeds one worker. `pnpm run typecheck` reads only `src/`, hence the test row's own `tsc`. It takes about 2 seconds, so it runs whole.
+`ajs module test` compiles the module with `tsc`, loads it, then runs mocha in one process, one file at a time, so it never exceeds one worker. The test row's `tsc` type-checks the suites, which `ajs module test` does not. It takes about 2 seconds, so it runs whole.
 
 ## Services
 
@@ -35,7 +35,7 @@ No test needs one.
 
 ## The scaffold run
 
-CI checks this repository, not a module scaffolded from it. A user runs `ajs module init --template module-typescript` and gets a copy without `.agents/` and `.claude/skills/`. `capture.sh` walks that path on a module scaffolded from your working tree, uncommitted changes included. No step reaches GitHub or the interface catalog. `init` and `install` still download packages from the npm registry.
+CI checks this repository, not a module scaffolded from it. A user runs `ajs module init --template module-typescript` and gets a copy without this repository's `.agents/` and `.claude/skills/`. Its own `pnpm install` then syncs the package skills into those folders. `capture.sh` walks that path on a module scaffolded from your working tree, uncommitted changes included. No step reaches GitHub or the interface catalog. `init` and `install` still download packages from the npm registry.
 
 ```bash
 run="${TMPDIR:-/tmp}/verify-template-module-typescript-$(date +%Y%m%d-%H%M%S)"
@@ -50,7 +50,7 @@ Each step runs in `<run>/work`, with its own `HOME`, `CI=1`, `AJS_NO_UPDATE_CHEC
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `snapshot`         | Commits the working tree (tracked and untracked, not ignored) to a local git repository, and lists it in a local catalog `manifest.json`                     | The template the next steps scaffold is your change          |
 | `init`             | `ajs module init app --git <catalog> --template local-template --interfaces "" --pm pnpm --git-init`, with the `ajs` of this repository's `@antelopejs/core` | The CLI accepts the template and installs it                 |
-| `scaffold-files`   | Lists the files of the new module                                                                                                                             | `.agents/` and `.claude/skills/` were left out               |
+| `scaffold-files`   | Lists the files of the new module                                                                                                                             | This repository's skills were not copied                     |
 | `install`          | `pnpm install --frozen-lockfile`                                                                                                                              | The lockfiles match, and `.git/hooks/pre-commit` exists      |
 | `build`            | `pnpm build`                                                                                                                                                  | The module compiles                                          |
 | `first-commit`     | `git add -A` and `git commit`, through the pre-commit hook                                                                                                   | The hook ran (its output names `antelopejs-lint`) and passed |
@@ -73,7 +73,7 @@ Read the logs before you call a run a pass. Quote the `Checks:` line of `07-chec
 
 - `ci / checks`: `pnpm run checks` in full (typecheck, lint, format, knip, every test, size, suppressions, `sync:check`, lockfiles), then `pnpm --dir playground build`, and the pull request title check.
 - The merge queue runs the full suite on the merged result and retries a failed test once.
-- The nightly schedule (or a `workflow_dispatch` with `nightly`) adds Stress, and the Windows leg while the repository is public.
+- The Sunday run of the nightly schedule (UTC), or a `workflow_dispatch` with `nightly`, adds Stress, and the Windows leg while the repository is public.
 - `verdict` fails when `ci` or `renovate-sync` failed or was cancelled.
 
 ## Done
