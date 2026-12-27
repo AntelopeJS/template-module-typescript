@@ -24,7 +24,7 @@ The scripts, hooks and CI expect pnpm (`packageManager` in `package.json`); a mo
 
 ## Versioning
 
-Every `@antelopejs/*` range stops below the next minor of its floor: `>=0.5.1 <0.6.0` on a 0.x package, `~1.23.3` on a 1.x one, consumed interfaces included, since AntelopeJS packages ship breaking changes in minor releases. The `@antelopejs/interface-core` range appears in `package.json` and `playground/package.json`; change both together. The `dependency:ranges` step of `pnpm run checks` enforces it in every tracked `package.json`.
+Every `@antelopejs/*` range is a tilde, such as `~0.5.4` on a 0.x package or `~1.27.0` on a 1.x one, consumed interfaces included, since AntelopeJS packages ship breaking changes in minor releases. The `@antelopejs/interface-core` range appears in `package.json` and `playground/package.json`; change both together. The `sync:check` step of `pnpm run checks` fails any other range form, such as `^0.5.4` or `>=0.5.4 <0.6.0`, and `pnpm run sync` rewrites it.
 
 <!-- antelopejs-guardrails:start -->
 <!-- Managed by @antelopejs/tooling-configs. `antelopejs-sync` rewrites everything between these markers; write repository-specific guidance outside them. -->
