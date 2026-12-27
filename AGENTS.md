@@ -18,10 +18,9 @@ Finish every change with `pnpm run checks`: typecheck, lint, format, knip, `pnpm
 
 The scripts, hooks and CI expect pnpm (`packageManager` in `package.json`); a module created with another `--pm` must switch to pnpm. `pnpm.onlyBuiltDependencies` is empty, so no dependency runs install scripts; this stops lefthook's own `postinstall` from installing hooks, so only `prepare` installs them, and only when this directory is the repository root. `ajs module init` installs dependencies before `git init`, so run `pnpm install` once in the new repository to install the hooks, then `pnpm build`, then make the first commit, whose hook formats the `package.json` the CLI rewrote. The hook lints `playground/src/index.ts`, which imports the module from `dist/`, so a commit before the first build fails.
 
-`pnpm run checks` does not cover:
+`pnpm run checks` does not cover the playground's type-check and build (lint, format and the ratchet do cover its files): run `pnpm build && pnpm --dir playground build`. CI runs `pnpm --dir playground build` after the checks, reusing the `dist/` that `ajs module test` compiled. `pnpm test` fails when `test/` holds no suite.
 
-- the playground's type-check and build (lint, format and the ratchet do cover its files): run `pnpm build && pnpm --dir playground build`. CI runs `pnpm --dir playground build` after the checks, reusing the `dist/` that `ajs module test` compiled. `pnpm test` fails when `test/` holds no suite.
-- the type of the test files: `typecheck` reads only `src/`, and `ajs module test` runs the suites without type-checking them.
+`ajs module test` runs the suites without type-checking them. The `typecheck` step of `pnpm run checks` does, through `test/tsconfig.json`.
 
 ## Versioning
 

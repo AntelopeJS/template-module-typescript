@@ -27,7 +27,7 @@ Mocha through `ajs module test` (config in `antelope.test.ts`), `tsc` (`tsconfig
 | Dependencies, `package.json`, `pnpm-workspace.yaml`                                                               | `pnpm install`, then `pnpm run checks`                                                                                                |
 | Anything a scaffold copies and runs: scripts, hooks (`lefthook.yml`), configs, the module layout, the playground   | The scaffold run below                                                                                                                |
 
-`ajs module test` compiles the module with `tsc`, loads it, then runs mocha in one process, one file at a time, so it never exceeds one worker. `pnpm run typecheck` reads only `src/`, hence the test row's own `tsc`. It takes about 2 seconds, so it runs whole.
+`ajs module test` compiles the module with `tsc`, loads it, then runs mocha in one process, one file at a time, so it never exceeds one worker. The test row's `tsc` type-checks the suites, which `ajs module test` does not. It takes about 2 seconds, so it runs whole.
 
 ## Services
 
