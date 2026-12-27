@@ -120,7 +120,9 @@ dev_until_ready() {
 snapshot() {
   git init -q -b main template
   git -C "$repo" ls-files -z --cached --others --exclude-standard \
-    | (cd "$repo" && tar --null -T - -cf -) | tar -C template -xf -
+    | (cd "$repo" && while IFS= read -r -d '' file; do
+      if [ -e "$file" ] || [ -L "$file" ]; then printf '%s\0' "$file"; fi
+    done | tar --null -T - -cf -) | tar -C template -xf -
   (cd template && git add -A && git -c user.name=verify-template-module-typescript -c user.email=verify-template-module-typescript@localhost commit -q -m snapshot)
   git init -q -b main catalog
   printf '{"starredInterfaces":[],"templates":[{"name":"Local template","repository":"%s","branch":"main"}]}\n' \
