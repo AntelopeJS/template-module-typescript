@@ -90,13 +90,14 @@ install_deps() {
   fi
 }
 
-no_agent_folders() {
-  for excluded in .agents .claude/skills; do
-    if [ -e "$excluded" ]; then
-      echo "$excluded was copied into the module"
+no_repository_skills() {
+  local file
+  while IFS= read -r file; do
+    if [ -e "$file" ] || [ -L "$file" ]; then
+      echo "$file was copied into the module"
       return 1
     fi
-  done
+  done < <(git -C "$repo" ls-files -- .agents .claude/skills)
   find . -name node_modules -prune -o -path ./.git -prune -o -type f -print | sort
 }
 
@@ -129,7 +130,7 @@ snapshot() {
 
 cwd="$work" run_step snapshot snapshot
 cwd="$work" run_step init "$ajs" module init app --git "$work/catalog" --template local-template --interfaces "" --pm pnpm --git-init
-run_step scaffold-files no_agent_folders
+run_step scaffold-files no_repository_skills
 run_step install install_deps
 run_step build pnpm build
 run_step first-commit commit
