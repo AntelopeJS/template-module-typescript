@@ -77,7 +77,7 @@ Read the logs before you call a run a pass. Quote the `Checks:` line of `07-chec
 - `ci / checks`: `pnpm run checks` in full (typecheck, lint, format, knip, every test, size, suppressions, `sync:check`, lockfiles), then `pnpm --dir playground build`, and the pull request title check.
 - The merge queue runs the full suite on the merged result and retries a failed test once.
 - The Sunday run of the nightly schedule (UTC), or a `workflow_dispatch` with `nightly`, adds Stress, and the Windows leg while the repository is public.
-- `verdict` fails when `ci` or `renovate-sync` failed or was cancelled.
+- `verdict` fails when `ci`, `renovate-sync` or `module-locks` failed or was cancelled.
 
 ## Done
 
