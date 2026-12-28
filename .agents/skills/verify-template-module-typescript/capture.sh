@@ -101,6 +101,30 @@ no_repository_skills() {
   find . -name node_modules -prune -o -path ./.git -prune -o -type f -print | sort
 }
 
+hooks_stay_in_module() {
+  git init -q "$work/other"
+  GIT_DIR="$work/other/.git" pnpm run prepare
+  if [ -e "$work/other/.git/hooks/pre-commit" ]; then
+    echo "prepare installed its hook in the repository GIT_DIR names"
+    return 1
+  fi
+}
+
+pack_installs() {
+  local name
+  name=$(node -p 'require("./package.json").name')
+  rm -rf dist
+  npm pack --pack-destination "$work"
+  mkdir "$work/consumer"
+  cd "$work/consumer"
+  npm init -y
+  npm install "$work"/*.tgz
+  if ! grep -q '/\*\*' "node_modules/$name/dist/interfaces/template-module/beta/index.d.ts"; then
+    echo "the published types carry no documentation"
+    return 1
+  fi
+}
+
 dev_until_ready() {
   setsid pnpm dev > "$logs/dev.log" 2>&1 &
   echo "$!" > "$dev_pid_file"
@@ -137,5 +161,7 @@ run_step install install_deps
 run_step build pnpm build
 run_step first-commit commit
 run_step checks pnpm run checks
+run_step prepare-git-dir hooks_stay_in_module
+run_step pack-install pack_installs
 run_step playground-build pnpm --dir playground build
 run_step dev dev_until_ready

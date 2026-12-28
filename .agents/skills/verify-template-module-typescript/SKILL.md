@@ -42,7 +42,7 @@ run="${TMPDIR:-/tmp}/verify-template-module-typescript-$(date +%Y%m%d-%H%M%S)"
 bash .agents/skills/verify-template-module-typescript/capture.sh "$run"
 ```
 
-The argument is a missing or empty directory. The script prints nothing when every step passes. A failing step prints `FAIL <step>`, the last 20 lines of its output and the path of its log, then exits 1. Ctrl+C or SIGTERM stops the run, and it still cleans up. A whole run takes about 15 seconds.
+The argument is a missing or empty directory outside this repository: npm puts the `node_modules/.bin` of every parent folder on the `PATH`, which hides a missing binary from `pack-install`. The script prints nothing when every step passes. A failing step prints `FAIL <step>`, the last 20 lines of its output and the path of its log, then exits 1. Ctrl+C or SIGTERM stops the run, and it still cleans up. A whole run takes about 15 seconds.
 
 Each step runs in `<run>/work`, with its own `HOME`, `CI=1`, `AJS_NO_UPDATE_CHECK=1`, `NO_COLOR=1` and `LEFTHOOK` unset. The own `HOME` means your `~/.npmrc` is not read. `npm_config_store_dir` keeps your pnpm store, so packages are not downloaded twice.
 
@@ -55,6 +55,8 @@ Each step runs in `<run>/work`, with its own `HOME`, `CI=1`, `AJS_NO_UPDATE_CHEC
 | `build`            | `pnpm build`                                                                                                                                                  | The module compiles                                          |
 | `first-commit`     | `git add -A` and `git commit`, through the pre-commit hook                                                                                                   | The hook ran (its output names `antelopejs-lint`) and passed |
 | `checks`           | `pnpm run checks`                                                                                                                                             | The module's own checks pass                                 |
+| `prepare-git-dir`  | `pnpm run prepare` with `GIT_DIR` naming another repository                                                                                                   | No hook lands in that repository                             |
+| `pack-install`     | `npm pack` without `dist/`, then `npm install` of the tarball in an empty project                                                                             | A published module installs, with its build and its TSDoc    |
 | `playground-build` | `pnpm --dir playground build`                                                                                                                                 | The playground type-checks against the built module          |
 | `dev`              | `pnpm dev` in its own process group until the output holds `Hello world`, then SIGINT to the group                                                           | The playground loads the module and calls its interface      |
 
