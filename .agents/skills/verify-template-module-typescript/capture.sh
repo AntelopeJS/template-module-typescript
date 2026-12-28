@@ -101,8 +101,17 @@ no_repository_skills() {
   find . -name node_modules -prune -o -path ./.git -prune -o -type f -print | sort
 }
 
+source_folders_tracked() {
+  local name
+  for name in Icon logs pids out coverage; do
+    if git check-ignore -v "src/$name/index.ts" "playground/src/$name/index.ts"; then
+      return 1
+    fi
+  done
+}
+
 dev_until_ready() {
-  setsid pnpm dev > "$logs/dev.log" 2>&1 &
+  setsid pnpm --dir playground dev > "$logs/dev.log" 2>&1 &
   echo "$!" > "$dev_pid_file"
   for _ in $(seq 1 240); do
     if grep -q 'Hello world' "$logs/dev.log"; then
@@ -139,3 +148,4 @@ run_step first-commit commit
 run_step checks pnpm run checks
 run_step playground-build pnpm --dir playground build
 run_step dev dev_until_ready
+run_step ignore-rules source_folders_tracked

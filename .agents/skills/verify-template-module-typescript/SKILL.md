@@ -56,7 +56,8 @@ Each step runs in `<run>/work`, with its own `HOME`, `CI=1`, `AJS_NO_UPDATE_CHEC
 | `first-commit`     | `git add -A` and `git commit`, through the pre-commit hook                                                                                                   | The hook ran (its output names `antelopejs-lint`) and passed |
 | `checks`           | `pnpm run checks`                                                                                                                                             | The module's own checks pass                                 |
 | `playground-build` | `pnpm --dir playground build`                                                                                                                                 | The playground type-checks against the built module          |
-| `dev`              | `pnpm dev` in its own process group until the output holds `Hello world`, then SIGINT to the group                                                           | The playground loads the module and calls its interface      |
+| `dev`              | `pnpm --dir playground dev`, which runs the root `pnpm dev`, in its own process group until the output holds `Hello world`, then SIGINT to the group         | The playground loads the module and calls its interface      |
+| `ignore-rules`     | `git check-ignore` on source folders named `Icon`, `logs`, `pids`, `out` and `coverage`                                                                      | Git tracks them                                              |
 
 The script deletes `<run>/work` when it ends, pass or fail, and stops the `pnpm dev` it started. Two runs can go side by side in different run directories. Only `<run>/logs` stays:
 
