@@ -3,7 +3,7 @@
     "moduleResolution": "bundler",
     "target": "esnext",
     "module": "commonjs",
-    "lib": ["ES2020"],
+    "lib": ["ES2025"],
     "types": ["node"],
     "allowJs": true,
     "incremental": true,

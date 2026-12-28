@@ -82,6 +82,15 @@ commit() {
   fi
 }
 
+source_folders_tracked() {
+  local name
+  for name in Icon logs pids out coverage; do
+    if git check-ignore -v "src/$name/index.ts" "playground/src/$name/index.ts"; then
+      return 1
+    fi
+  done
+}
+
 install_deps() {
   pnpm install --frozen-lockfile
   if [ ! -x .git/hooks/pre-commit ]; then
@@ -126,7 +135,7 @@ pack_installs() {
 }
 
 dev_until_ready() {
-  setsid pnpm dev > "$logs/dev.log" 2>&1 &
+  setsid pnpm --dir playground dev > "$logs/dev.log" 2>&1 &
   echo "$!" > "$dev_pid_file"
   for _ in $(seq 1 240); do
     if grep -q 'Hello world' "$logs/dev.log"; then
@@ -165,3 +174,4 @@ run_step prepare-git-dir hooks_stay_in_module
 run_step pack-install pack_installs
 run_step playground-build pnpm --dir playground build
 run_step dev dev_until_ready
+run_step ignore-rules source_folders_tracked

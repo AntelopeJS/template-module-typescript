@@ -6,7 +6,7 @@ yarn-error.log*
 
 # Build output
 dist/
-build/
+/build/
 
 # IDE files
 .vscode/
@@ -19,20 +19,20 @@ build/
 Thumbs.db
 
 # Logs
-logs/
+/logs/
 *.log
 
 # Runtime data
-pids/
+/pids/
 *.pid
 *.seed
 *.pid.lock
 
 # Coverage directory used by tools like istanbul
-coverage/
+/coverage/
 
 # Temporary folders
-tmp/
-temp/
+/tmp/
+/temp/
 
 .antelope/cache

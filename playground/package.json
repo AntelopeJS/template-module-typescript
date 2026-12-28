@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "ajs project run -w",
+    "dev": "pnpm --dir .. dev",
     "build": "rimraf dist && tsc"
   },
   "dependencies": {
