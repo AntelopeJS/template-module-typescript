@@ -24,7 +24,7 @@ The scripts, hooks and CI expect pnpm (`packageManager` in `package.json`); a mo
 
 ## Versioning
 
-Every `@antelopejs/*` range is a tilde, such as `~0.5.4` on a 0.x package or `~1.27.0` on a 1.x one, consumed interfaces included, since AntelopeJS packages ship breaking changes in minor releases. The `@antelopejs/interface-core` range appears in `package.json` and `playground/package.json`; change both together. The `sync:check` step of `pnpm run checks` fails a caret or a compound range, such as `^0.5.4` or `>=0.5.4 <0.6.0`, and `pnpm run sync` rewrites it. It passes an exact pin or an open `>=` range, which only `pnpm exec antelopejs-checks --registry` rejects.
+Every `@antelopejs/*` range is a tilde, such as `~0.5.4` on a 0.x package or `~1.27.0` on a 1.x one, consumed interfaces included, since AntelopeJS packages ship breaking changes in minor releases. The `@antelopejs/interface-core` range appears in `package.json` and `playground/package.json`; change both together. The `sync:check` step of `pnpm run checks` fails a range that admits exactly the releases of a tilde, such as `^0.5.4` or `>=1.27.0 <1.28.0`, and `pnpm run sync` rewrites it. It passes any other range, such as `^1.27.0`, an open `>=0.5.4` or an exact pin, which only `pnpm exec antelopejs-checks --registry` rejects.
 
 <!-- antelopejs-guardrails:start -->
 <!-- Managed by @antelopejs/tooling-configs. `antelopejs-sync` rewrites everything between these markers; write repository-specific guidance outside them. -->
