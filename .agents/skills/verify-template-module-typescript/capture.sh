@@ -82,6 +82,15 @@ commit() {
   fi
 }
 
+source_folders_tracked() {
+  local name
+  for name in Icon logs pids out coverage; do
+    if git check-ignore -v "src/$name/index.ts" "playground/src/$name/index.ts"; then
+      return 1
+    fi
+  done
+}
+
 install_deps() {
   pnpm install --frozen-lockfile
   if [ ! -x .git/hooks/pre-commit ]; then
@@ -99,15 +108,6 @@ no_repository_skills() {
     fi
   done < <(git -C "$repo" ls-files -- .agents .claude/skills)
   find . -name node_modules -prune -o -path ./.git -prune -o -type f -print | sort
-}
-
-source_folders_tracked() {
-  local name
-  for name in Icon logs pids out coverage; do
-    if git check-ignore -v "src/$name/index.ts" "playground/src/$name/index.ts"; then
-      return 1
-    fi
-  done
 }
 
 dev_until_ready() {
