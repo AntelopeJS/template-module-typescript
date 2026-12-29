@@ -9,7 +9,6 @@ export default defineConfig({
         path: ".",
         watchDir: ["src"],
         installCommand: ["node node_modules/typescript/bin/tsc"],
-        reloadCommand: ["node node_modules/typescript/bin/tsc"],
       },
     },
     "antelopejs-module": {
@@ -18,7 +17,6 @@ export default defineConfig({
         path: "..",
         watchDir: ["src"],
         installCommand: ["node node_modules/typescript/bin/tsc"],
-        reloadCommand: ["node node_modules/typescript/bin/tsc"],
       },
     },
   },

@@ -11,10 +11,6 @@ CI and the merge queue run every check. Run locally only the rows your diff touc
 
 Node from `.nvmrc` (24) and pnpm from `packageManager` (`corepack enable`). Run `pnpm install` once per checkout. It installs the `playground/` project too, and the lefthook hooks when this directory is the repository root.
 
-## Tools
-
-Mocha through `ajs module test` (config in `antelope.test.ts`), `tsc` (`tsconfig.json`, `test/tsconfig.json`), oxlint (`oxlint.config.ts`), oxfmt (`oxfmt.config.ts`), knip (`knip.config.ts`) and lefthook (`lefthook.yml`), all at the repository root and from `@antelopejs/tooling-configs`.
-
 ## What to run for your change
 
 | Change                                                                                                            | Command                                                                                                                               |
@@ -59,7 +55,8 @@ Each step runs in `<run>/work`, with its own `HOME`, `CI=1`, `AJS_NO_UPDATE_CHEC
 | `pack-install`     | `npm pack` without `dist/`, then `npm install` of the tarball in an empty project                                                                             | A published module installs, with its build and its TSDoc    |
 | `playground-build` | `pnpm --dir playground build`                                                                                                                                 | The playground type-checks against the built module          |
 | `dev`              | `pnpm --dir playground dev`, which runs the root `pnpm dev`, in its own process group until the output holds `Hello world`, then SIGINT to the group         | The playground loads the module and calls its interface      |
-| `ignore-rules`     | `git check-ignore` on source folders named `Icon`, `logs`, `pids`, `out` and `coverage`                                                                      | Git tracks them                                              |
+| `ignore-rules`     | `git check-ignore` on tracked source folders (`Icon`, `logs`, `pids`, `out`, `coverage`), `.vscode/settings.json`, and generated/OS/editor paths | Git tracks source folders and ignores build, OS and editor files |
+| `readme-links`     | Checks that every local `./` link in `README.md` resolves to an existing file                                                                     | No broken relative link in the README                            |
 
 The script deletes `<run>/work` when it ends, pass or fail, and stops the `pnpm dev` it started. Two runs can go side by side in different run directories. Only `<run>/logs` stays:
 
@@ -67,8 +64,6 @@ The script deletes `<run>/work` when it ends, pass or fail, and stops the `pnpm 
 - `dev.log`: the whole output of `pnpm dev`, the `Stopped the project` line included. pnpm then prints `ELIFECYCLE  Command failed.` because the script stopped it with SIGINT. That line is not a failure.
 
 Read the logs before you call a run a pass. Quote the `Checks:` line of `07-checks.log` and the `Hello world` line of `dev.log` in the PR body.
-
-`build` runs before `first-commit` on purpose. The hook lints `playground/src/index.ts`, which imports the module from `dist/`, so a commit before the first build fails with `antelopejs(require-tsconfig-include)`.
 
 ## Left to CI
 

@@ -11,7 +11,4 @@ export default defineConfig({
       },
     },
   },
-  test: {
-    folder: "test",
-  },
 });

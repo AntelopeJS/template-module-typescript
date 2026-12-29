@@ -12,8 +12,6 @@
 
 </div>
 
-A starter for a module that defines an AntelopeJS interface and implements it, with a playground project that calls it.
-
 ## What you get
 
 ```
@@ -87,7 +85,7 @@ Using Claude Code or Codex? Install the [AntelopeJS agent skills plugin](https:/
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). Run `pnpm install` then `pnpm run checks` before you open a pull request.
+See the [AntelopeJS contributing guide](https://github.com/AntelopeJS/.github/blob/main/CONTRIBUTING.md). Run `pnpm install` then `pnpm run checks` before you open a pull request.
 
 ## Part of AntelopeJS
 

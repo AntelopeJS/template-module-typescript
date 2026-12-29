@@ -83,12 +83,60 @@ commit() {
 }
 
 source_folders_tracked() {
-  local name
+  local name path
   for name in Icon logs pids out coverage; do
     if git check-ignore -v "src/$name/index.ts" "playground/src/$name/index.ts"; then
       return 1
     fi
   done
+  if git check-ignore -q .vscode/settings.json; then
+    echo ".vscode/settings.json is ignored"
+    return 1
+  fi
+  for path in \
+    node_modules/pkg/index.js \
+    playground/node_modules/pkg/index.js \
+    dist/index.js \
+    playground/dist/index.js \
+    dist/.tsbuildinfo \
+    .env \
+    .env.local \
+    .antelope/cache \
+    playground/.antelope/cache \
+    .DS_Store \
+    ._file \
+    Thumbs.db \
+    desktop.ini \
+    file~ \
+    playground/file.swp \
+    playground/file.swo \
+    .vscode/other.json \
+    .idea/workspace.xml \
+    npm-debug.log \
+    yarn-error.log \
+    .pnpm-debug.log \
+    app.log \
+    pkg.tgz \
+    .yarn/cache/pkg.zip \
+    .pnpm-store/v3 \
+    logs/app.log \
+    pids/app.pid \
+    coverage/lcov.info; do
+    if ! git check-ignore -q "$path"; then
+      echo "$path is not ignored"
+      return 1
+    fi
+  done
+}
+
+readme_links_exist() {
+  local target
+  while IFS= read -r target; do
+    if [ ! -e "$repo/$target" ]; then
+      echo "README.md links to missing file: $target"
+      return 1
+    fi
+  done < <(grep -oE '(\]\(|(href|src)=")\./[^")]+' "$repo/README.md" | sed -E 's/^(\]\(|(href|src)=")\.\///' | sort -u)
 }
 
 install_deps() {
@@ -175,3 +223,4 @@ run_step pack-install pack_installs
 run_step playground-build pnpm --dir playground build
 run_step dev dev_until_ready
 run_step ignore-rules source_folders_tracked
+run_step readme-links readme_links_exist
