@@ -2,7 +2,7 @@
 
 An AntelopeJS module built from the `template-module-typescript` template. `ajs module init` copies this repository into a new project, so every file here, this one included, is the starting point of a generated module. `antelopejs-module`, the `template-module` interface and its `Log` function are placeholders to rename.
 
-The `@antelopejs/core` skills sync into `.claude/skills` and `.agents/skills` on install (run `/antelopejs:sync-skills` in an older project); start with the `antelopejs` skill.
+The `@antelopejs/core` skills sync into `.claude/skills` and `.agents/skills` on install; start with the `antelopejs` skill.
 
 ## Layout
 
@@ -19,8 +19,6 @@ Finish every change with `pnpm run checks`: typecheck, lint, format, knip, `pnpm
 The scripts, hooks and CI expect pnpm (`packageManager` in `package.json`); a module created with another `--pm` must switch to pnpm. `pnpm.onlyBuiltDependencies` is empty, so no dependency runs install scripts; this stops lefthook's own `postinstall` from installing hooks, so only `prepare` installs them, and only when this directory is the repository root. `ajs module init` installs dependencies before `git init`, so run `pnpm install` once in the new repository to install the hooks, then `pnpm build`, then make the first commit, whose hook formats the `package.json` the CLI rewrote. The hook lints `playground/src/index.ts`, which imports the module from `dist/`, so a commit before the first build fails.
 
 `pnpm run checks` does not cover the playground's type-check and build (lint, format and the ratchet do cover its files): run `pnpm build && pnpm --dir playground build`. CI runs `pnpm --dir playground build` after the checks, reusing the `dist/` that `ajs module test` compiled. `pnpm test` fails when `test/` holds no suite.
-
-`ajs module test` runs the suites without type-checking them. The `typecheck` step of `pnpm run checks` does, through `test/tsconfig.json`.
 
 ## Versioning
 
