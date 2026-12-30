@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@antelopejs/interface-core':
         specifier: ~0.5.4
-        version: 0.5.6
+        version: 0.5.8
       antelopejs-module:
         specifier: link:..
         version: link:..
@@ -27,8 +27,8 @@ importers:
 
 packages:
 
-  '@antelopejs/interface-core@0.5.6':
-    resolution: {integrity: sha512-8AENwEI6bNuakjwOBZ/kPtE5DV5moPs7LXiencNY/UKnhi0ZPWQIlSUHfc4phNVHIA+4uH5R1FVPIcS7uf0rJg==}
+  '@antelopejs/interface-core@0.5.8':
+    resolution: {integrity: sha512-be83+t0KDFzGQArHR8TdI1xdN+pKxhRSi0ORu1qnj0YEA2ghx193zYr3zcSlVu5x3AXmeQV1tU1tEIAP72Oejw==}
     engines: {node: '>=24'}
 
   '@isaacs/nonrecursive-glob-match@1.1.0':
@@ -86,7 +86,7 @@ packages:
 
 snapshots:
 
-  '@antelopejs/interface-core@0.5.6':
+  '@antelopejs/interface-core@0.5.8':
     dependencies:
       reflect-metadata: 0.2.2
 
